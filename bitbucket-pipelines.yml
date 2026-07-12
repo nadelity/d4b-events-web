@@ -1,0 +1,53 @@
+image: node:20-bookworm-slim
+
+definitions:
+  caches:
+    npm: ~/.npm
+  services:
+    docker:
+      memory: 12288
+  steps:
+    - step: &lint-step
+        name: Install and Build Test
+        runs-on:
+          - self.hosted
+          - linux
+        size: 4x
+        caches:
+          - npm
+        script:
+          - npm ci || npm install
+          - npm run build # Ensures the React app actually compiles before deploying
+
+pipelines:
+  default:
+    - step: *lint-step
+
+  branches:
+    master: # Or 'main', depending on your default branch name
+      - step: *lint-step
+      - step:
+          name: Build and Push to GHCR
+          runs-on:
+            - self.hosted
+            - linux
+          size: 4x
+          services:
+            - docker
+          caches:
+            - docker
+          script:
+            - echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
+            # Disable BuildKit to prevent IPv6 connection refused errors
+            - export DOCKER_BUILDKIT=0
+            - docker build -t ghcr.io/$GHCR_USERNAME/d4b-events-web:latest .
+            - docker push ghcr.io/$GHCR_USERNAME/d4b-events-web:latest
+      - step:
+          name: Deploy to Staging Server
+          runs-on:
+            - self.hosted
+            - linux
+          size: 4x
+          script:
+            - apt-get update && apt-get install -y openssh-client
+            - ssh -p 25495 -o StrictHostKeyChecking=no nadelity@$SERVER_IP "bash -l -c 'export DOCKER_HOST=unix:///run/user/\$(id -u)/docker.sock && cd ~/app/d4b-events && docker compose pull web && docker compose up -d web'"
