@@ -44,6 +44,7 @@ pipelines:
             - docker push ghcr.io/$GHCR_USERNAME/d4b-events-web:latest
       - step:
           name: Deploy to Staging Server
+          deployment: staging
           runs-on:
             - self.hosted
             - linux
