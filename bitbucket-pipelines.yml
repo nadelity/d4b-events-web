@@ -40,7 +40,7 @@ pipelines:
             - echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
             # Disable BuildKit to prevent IPv6 connection refused errors
             - export DOCKER_BUILDKIT=0
-            - docker build --build-arg VITE_API_BASE_URL="$VITE_API_BASE_URL" -t ghcr.io/$GHCR_USERNAME/d4b-events-web:latest .
+            - docker build --build-arg VITE_API_BASE_URL=https://d4b-events-api.nadelity.com/api -t ghcr.io/$GHCR_USERNAME/d4b-events-web:latest .
             - docker push ghcr.io/$GHCR_USERNAME/d4b-events-web:latest
       - step:
           name: Deploy to Staging Server
