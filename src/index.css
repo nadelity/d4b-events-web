@@ -562,6 +562,12 @@ footer {
   margin-bottom: 24px;
 }
 
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .management-list {
   display: grid;
   gap: 16px;
@@ -907,6 +913,10 @@ footer {
   .management-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .admin-actions .button {
+    flex: 1 1 auto;
   }
 
   .readonly-facts {

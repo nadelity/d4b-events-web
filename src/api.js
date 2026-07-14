@@ -79,6 +79,20 @@ export function listEventParticipants(eventId) {
   return adminRequest(`/events/${eventId}/registrations`);
 }
 
+export function createEvent(event) {
+  return adminRequest('/events', {
+    method: 'POST',
+    body: JSON.stringify(event),
+  });
+}
+
+export function updateEvent(eventId, changes) {
+  return adminRequest(`/events/${eventId}`, {
+    method: 'PATCH',
+    body: JSON.stringify(changes),
+  });
+}
+
 export function getRegistration(registrationId) {
   return adminRequest(`/registrations/${registrationId}`);
 }

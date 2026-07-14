@@ -30,9 +30,12 @@ export default function AdminDashboardPage() {
               <h1>Registration management</h1>
               <p>Select an event to manage its registered participants.</p>
             </div>
-            <button className="button button-outline" type="button" onClick={logout}>
-              Log out
-            </button>
+            <div className="admin-actions">
+              <a className="button button-primary" href="/admin/events/new">Create event</a>
+              <button className="button button-outline" type="button" onClick={logout}>
+                Log out
+              </button>
+            </div>
           </div>
 
           <AdminGate>
@@ -46,12 +49,17 @@ export default function AdminDashboardPage() {
                       <h2>{event.title}</h2>
                       <p>{event.location} · Capacity {event.capacity}</p>
                     </div>
-                    <a
-                      className="button button-primary"
-                      href={`/admin/events/${event.event_id}/registrations`}
-                    >
-                      Manage participants
-                    </a>
+                    <div className="admin-actions">
+                      <a className="button button-outline" href={`/admin/events/${event.event_id}/edit`}>
+                        Edit event
+                      </a>
+                      <a
+                        className="button button-primary"
+                        href={`/admin/events/${event.event_id}/registrations`}
+                      >
+                        Manage participants
+                      </a>
+                    </div>
                   </article>
                 ))}
               </div>
