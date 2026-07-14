@@ -1,18 +1,21 @@
 import Layout from '../components/Layout.jsx';
 
-// Replace these placeholders with the names and contributions of your group.
 const TEAM_MEMBERS = [
   {
-    name: 'Student name 1',
-    contribution: 'Frontend development and interface design',
+    name: 'Emmanuel',
+    contribution: 'Project group member',
   },
   {
-    name: 'Student name 2',
-    contribution: 'Flask API, authentication, and business logic',
+    name: 'Andrew',
+    contribution: 'Project group member',
   },
   {
-    name: 'Student name 3',
-    contribution: 'Database design, testing, and Docker deployment',
+    name: 'May',
+    contribution: 'Project group member',
+  },
+  {
+    name: 'Allen',
+    contribution: 'Project group member',
   },
 ];
 
