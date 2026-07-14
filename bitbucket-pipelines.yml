@@ -16,8 +16,9 @@ definitions:
         caches:
           - npm
         script:
-          - npm ci || npm install
-          - npm run build # Ensures the React app actually compiles before deploying
+          - >-
+            npm ci || npm install
+          - npm run build
 
 pipelines:
   default:
@@ -37,11 +38,18 @@ pipelines:
           caches:
             - docker
           script:
-            - echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
+            - >-
+              echo "$GHCR_PAT" |
+              docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
             # Disable BuildKit to prevent IPv6 connection refused errors
             - export DOCKER_BUILDKIT=0
-            - docker build --build-arg VITE_API_BASE_URL=https://d4b-events-api.nadelity.com/api -t ghcr.io/$GHCR_USERNAME/d4b-events-web:latest .
-            - docker push ghcr.io/$GHCR_USERNAME/d4b-events-web:latest
+            - >-
+              docker build
+              --build-arg VITE_API_BASE_URL="https://d4b-events-api.nadelity.com/api"
+              --tag "ghcr.io/$GHCR_USERNAME/d4b-events-web:latest"
+              .
+            - >-
+              docker push "ghcr.io/$GHCR_USERNAME/d4b-events-web:latest"
       - step:
           name: Deploy to Staging Server
           deployment: staging
@@ -50,5 +58,10 @@ pipelines:
             - linux
           size: 4x
           script:
-            - apt-get update && apt-get install -y openssh-client
-            - ssh -p 25495 -o StrictHostKeyChecking=no nadelity@$SERVER_IP "bash -l -c 'export DOCKER_HOST=unix:///run/user/\$(id -u)/docker.sock && cd ~/app/d4b-events && docker compose pull web && docker compose up -d web'"
+            - >-
+              apt-get update && apt-get install -y openssh-client
+            - >-
+              ssh -p 25495
+              -o StrictHostKeyChecking=no
+              "nadelity@$SERVER_IP"
+              "bash -l -c 'export DOCKER_HOST=unix:///run/user/\$(id -u)/docker.sock && cd ~/app/d4b-events && docker compose pull web && docker compose up -d web'"
